@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/venv/
+venv/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+
+# Internal submission notes
+GITHUB_CHECKLIST.md
+GOOGLE_DRIVE_CHECKLIST.md
+SUBMISSION_DRAFT.md
+prd.txt

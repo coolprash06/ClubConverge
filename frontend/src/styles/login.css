@@ -1,0 +1,136 @@
+@property --login-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #121212;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 12px;
+  background: conic-gradient(from var(--login-angle), transparent 20%, #ff2770, #45f3ff);
+  padding: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: login-border-rotate 4s linear infinite;
+  overflow: hidden;
+}
+
+.login-card-inner {
+  background: #25252b;
+  border-radius: 10px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-brand h1 {
+  color: #fff;
+  font-size: 28px;
+  margin: 0 0 8px 0;
+}
+
+.login-brand p {
+  color: #ccc;
+  font-size: 14px;
+  margin: 0;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-field label {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #3d3d4a;
+  background: #2d2d39;
+  color: #fff;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #45f3ff;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #45f3ff;
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  margin-top: 10px;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: #25c0cc;
+  transform: translateY(-1px);
+}
+
+.login-submit:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+.login-error {
+  color: #ff2770;
+  font-size: 14px;
+  text-align: center;
+  background: rgba(255, 39, 112, 0.1);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 39, 112, 0.2);
+}
+
+@keyframes login-border-rotate {
+  0% {
+    --login-angle: 0deg;
+  }
+  100% {
+    --login-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+    background: linear-gradient(45deg, #ff2770, #45f3ff);
+  }
+}
