@@ -160,6 +160,22 @@ class TestGroqConfigurationAndValidation:
         # 22
         assert validate_ai_verdict("The Test Event is great. The score is 67.86.", "Test Event", dummy_result) is False
 
+    def test_semantic_validation_not_feasible(self, dummy_result):
+        dummy_result['feasibility_level'] = "Not feasible in current form"
+        dummy_result['final_score'] = 39.0
+        
+        # Accepted:
+        assert validate_ai_verdict("The Test Event is not feasible in current form. Score: 39.0.", "Test Event", dummy_result) is True
+        assert validate_ai_verdict("The Test Event is not feasible in its current form. Score 39.0.", "Test Event", dummy_result) is True
+        assert validate_ai_verdict("TEST EVENT: NOT FEASIBLE! Score: 39.0", "Test Event", dummy_result) is True
+        
+        # Rejected:
+        # 1. Missing "not feasible"
+        assert validate_ai_verdict("The Test Event is feasible. Score: 39.0.", "Test Event", dummy_result) is False
+        # 2. Contradiction
+        assert validate_ai_verdict("The Test Event is not feasible in current form but it is highly feasible. Score: 39.0", "Test Event", dummy_result) is False
+        # 3. Recommended for approval
+        assert validate_ai_verdict("The Test Event is not feasible in current form. Score: 39.0. It is recommended for approval.", "Test Event", dummy_result) is False
     def test_validation_official_approval(self, dummy_result):
         # 23
         assert validate_ai_verdict("The Test Event is Feasible. 67.86. It is officially approved.", "Test Event", dummy_result) is False
